@@ -191,11 +191,6 @@
   font-size: 14px;
 }
 
-.page-shell {
-  width: min(1200px, calc(100% - 60px));
-  margin: 0 auto;
-}
-
 .demo-strip {
   display: flex;
   align-items: center;
@@ -2569,10 +2564,6 @@
 }
 
 @media (max-width: 1000px) {
-  .page-shell {
-    width: min(100% - 36px, 850px);
-  }
-
   .app-header {
     padding: 0 18px;
   }
@@ -2669,10 +2660,6 @@
   .avatar {
     width: 30px;
     height: 30px;
-  }
-
-  .page-shell {
-    width: calc(100% - 26px);
   }
 
   .demo-strip {

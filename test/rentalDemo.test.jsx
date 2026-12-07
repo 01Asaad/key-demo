@@ -9,6 +9,15 @@ describe('RentalDemo', () => {
     vi.unstubAllGlobals()
   })
 
+  it('uses Western digits throughout Arabic RTL content', async () => {
+    const user = userEvent.setup()
+    render(<RentalDemo />)
+
+    expect(document.querySelector('.rental-app').textContent).not.toMatch(/[٠-٩]/)
+    await user.click(screen.getAllByRole('button', { name: /مركز النزاع/ })[0])
+    expect(document.querySelector('.rental-app').textContent).not.toMatch(/[٠-٩]/)
+  })
+
   it('lets an office publish a car with its rental terms', async () => {
     const user = userEvent.setup()
     render(<RentalDemo />)
@@ -24,8 +33,8 @@ describe('RentalDemo', () => {
     await user.click(screen.getByRole('button', { name: 'نشر السيارة' }))
 
     expect(await screen.findByRole('heading', { name: 'تويوتا كورولا' })).toBeInTheDocument()
-    expect(screen.getByText(/٤٥|45/, { selector: 'strong' })).toBeInTheDocument()
-    expect(screen.getByText(/رسوم التأخير ٧ \/ ساعة|رسوم التأخير 7 \/ ساعة/)).toBeInTheDocument()
+    expect(screen.getByText('45', { selector: 'strong' })).toBeInTheDocument()
+    expect(screen.getByText('رسوم التأخير 7 / ساعة')).toBeInTheDocument()
   })
 
   it('opens the browser print dialog for the generated Arabic contract', async () => {
@@ -75,8 +84,8 @@ describe('RentalDemo', () => {
     await user.click(screen.getByRole('button', { name: /توثيق نتيجة المراجعة/ }))
 
     expect(screen.getByText('النتيجة الموثقة')).toBeInTheDocument()
-    expect(screen.getByText(/المبلغ المقبول ٨٠ وحدة/)).toBeInTheDocument()
-    expect(screen.getByText(/أُعيد للمستأجر ٧٠ وحدة/)).toBeInTheDocument()
+    expect(screen.getByText(/المبلغ المقبول 80 وحدة/)).toBeInTheDocument()
+    expect(screen.getByText(/أُعيد للمستأجر 70 وحدة/)).toBeInTheDocument()
   })
 
   it('releases the full disputed amount when the office rejects the damage claim', async () => {
@@ -88,7 +97,7 @@ describe('RentalDemo', () => {
     await user.click(screen.getByRole('button', { name: /رفض المطالبة/ }))
     await user.click(screen.getByRole('button', { name: /توثيق نتيجة المراجعة/ }))
 
-    expect(screen.getByText(/المبلغ المقبول ٠ وحدة/)).toBeInTheDocument()
-    expect(screen.getByText(/أُعيد للمستأجر ١٥٠ وحدة/)).toBeInTheDocument()
+    expect(screen.getByText(/المبلغ المقبول 0 وحدة/)).toBeInTheDocument()
+    expect(screen.getByText(/أُعيد للمستأجر 150 وحدة/)).toBeInTheDocument()
   })
 })

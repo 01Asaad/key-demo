@@ -57,14 +57,14 @@ const starterMessages = [
     id: 1,
     role: 'office',
     author: 'مكتب الشام',
-    time: '١١:٣٨',
-    text: 'عند الإرجاع لاحظنا خدشاً في الباب الأيمن. أضفنا صورة التسليم وصورة الإرجاع إلى ملف الحالة، ونطلب مراجعة ١٢٠ وحدة.',
+    time: '11:38',
+    text: 'عند الإرجاع لاحظنا خدشاً في الباب الأيمن. أضفنا صورة التسليم وصورة الإرجاع إلى ملف الحالة، ونطلب مراجعة 120 وحدة.',
   },
   {
     id: 2,
     role: 'customer',
     author: 'ليان أحمد',
-    time: '١١:٥١',
+    time: '11:51',
     text: 'الخدش ظاهر في صورة التسليم قبل استلامي للسيارة. أوافق على رسوم التأخير والوقود المتفق عليها، لكن أعترض على تحميلها هذا الضرر.',
   },
 ]
@@ -108,7 +108,7 @@ function Icon({ name, size = 18, className = '' }) {
 }
 
 function number(value) {
-  return new Intl.NumberFormat('ar-SY').format(value)
+  return new Intl.NumberFormat('en-US').format(value)
 }
 
 function AppHeader({ role, setRole, view, setView, openListingForm, openConflict, conflictStatus }) {
@@ -477,16 +477,11 @@ function RentalDemo() {
         conflictStatus={disputeStatus}
       />
 
-      <main className="page-shell">
-        <div className="demo-strip">
-          <span className="demo-strip-icon"><Icon name="sparkle" size={17} /></span>
-          <span><strong>نسخة تجريبية تفاعلية</strong> · بدّل الدور من الأعلى لتجربة رحلة المستأجر والمكتب على الحجز نفسه.</span>
-          <button onClick={openConflict}>جرّب حل النزاع <Icon name="arrow" size={14} /></button>
-        </div>
+      <main className="mx-auto w-[calc(100%_-_60px)] max-w-[1440px] max-[1000px]:w-[calc(100%_-_36px)] max-[720px]:w-[calc(100%_-_26px)]">
 
         {view === 'cars' && (
           <>
-            <section className="hero-section">
+            <section className="hero-section m-4">
               <div className="hero-copy">
                 <span className="eyebrow light-eyebrow"><span className="eyebrow-dot" /> رحلتك تبدأ باتفاق واضح</span>
                 <h1>استأجر بثقة.<br /><span>كل تفصيل موثّق.</span></h1>
@@ -527,7 +522,6 @@ function RentalDemo() {
               ) : (
                 <div className="empty-state"><Icon name="search" size={24} /><strong>لا توجد سيارات مطابقة</strong><span>جرّب تغيير البحث أو الفئة.</span></div>
               )}
-              <div className="marketplace-note"><Icon name="shield" size={18} /><span>راجع شروط كل سيارة بعناية. العقد الذي يولّده هذا النموذج للتوضيح فقط وليس مستنداً قانونياً.</span></div>
             </section>
 
             <section className="conflict-promo">
@@ -549,7 +543,7 @@ function RentalDemo() {
               <div className="booking-main">
                 {booking.stage === 'contract' && (
                   <div className="panel contract-panel">
-                    <div className="panel-heading"><div><span className="eyebrow">الخطوة ١ من ٦</span><h2>راجع الاتفاق وحدد موعدك</h2></div><span className="panel-icon"><Icon name="file" /></span></div>
+                    <div className="panel-heading"><div><span className="eyebrow">الخطوة 1 من 6</span><h2>راجع الاتفاق وحدد موعدك</h2></div><span className="panel-icon"><Icon name="file" /></span></div>
                     <div className="terms-banner"><Icon name="shield" size={18} /><span>لا يتم تأكيد الحجز قبل موافقة المكتب على العقد الموقّع.</span></div>
                     <div className="form-grid booking-fields">
                       <label>موعد التسليم<input type="date" value={booking.startDate} onChange={(event) => setBooking((current) => ({ ...current, startDate: event.target.value }))} /></label>
@@ -560,7 +554,7 @@ function RentalDemo() {
                     <div className="contract-terms">
                       <h3>الشروط التي ستظهر في العقد</h3>
                       <div><span>الأجرة اليومية</span><strong>{number(booking.dailyPrice)} وحدة</strong></div>
-                      <div><span>الوديعة التأمينية</span><strong>٢٠٠ وحدة</strong></div>
+                      <div><span>الوديعة التأمينية</span><strong>200 وحدة</strong></div>
                       <div><span>الوقود عند الإرجاع</span><strong>{booking.fuelCondition}</strong></div>
                       <div><span>التأخير بعد الموعد</span><strong>{number(booking.delayFee)} وحدات / ساعة</strong></div>
                       <div><span>حالة السيارة</span><strong>صور مشتركة عند التسليم والإرجاع</strong></div>
@@ -577,7 +571,7 @@ function RentalDemo() {
                       <div className="print-brand">مِفتاح · نموذج عقد إيجار سيارة</div><h1>اتفاقية إيجار سيارة تجريبية</h1>
                       <p>المستأجر: {booking.customer} · المكتب: {booking.owner}</p><p>السيارة: {booking.car}</p>
                       <p>تاريخ ووقت التسليم: {booking.startDate} · {booking.deliveryTime} · الموقع: {booking.deliveryLocation}</p>
-                      <p>مدة الإيجار: {number(booking.duration)} أيام · الأجرة اليومية: {number(booking.dailyPrice)} وحدة · الوديعة: ٢٠٠ وحدة</p>
+                      <p>مدة الإيجار: {number(booking.duration)} أيام · الأجرة اليومية: {number(booking.dailyPrice)} وحدة · الوديعة: 200 وحدة</p>
                       <p>الوقود: {booking.fuelCondition}. التأخير: {number(booking.delayFee)} وحدات لكل ساعة بعد الموعد. توثق حالة السيارة بصور عند التسليم والإرجاع.</p>
                       <p>يحق للطرفين الاطلاع على صور الحالة والاعتراض على المطالبات. تحفظ المبالغ المتنازع عليها قيد المراجعة البشرية ولا يبت النموذج في المسؤولية القانونية.</p>
                       <div className="print-signatures"><span>توقيع المستأجر: __________________</span><span>توقيع المكتب: __________________</span></div>
@@ -588,7 +582,7 @@ function RentalDemo() {
 
                 {booking.stage === 'review' && (
                   <div className="panel">
-                    <div className="panel-heading"><div><span className="eyebrow">الخطوة ٢ من ٦</span><h2>العقد بانتظار مراجعة المكتب</h2></div><span className="panel-icon"><Icon name="file" /></span></div>
+                    <div className="panel-heading"><div><span className="eyebrow">الخطوة 2 من 6</span><h2>العقد بانتظار مراجعة المكتب</h2></div><span className="panel-icon"><Icon name="file" /></span></div>
                     <div className="review-document"><span className="document-icon"><Icon name="file" size={24} /></span><span><strong>{booking.signedFile}</strong><small>أرسله {booking.customer} · بانتظار مطابقة الشروط والتوقيع</small></span><span className="document-tag">للمراجعة</span></div>
                     <div className="review-checklist"><h3>قائمة تحقق المكتب</h3><p><Icon name="check" size={16} /> هوية الطرفين وبيانات السيارة مكتملة</p><p><Icon name="check" size={16} /> مدة الإيجار وموقع التسليم واضحان</p><p><Icon name="clock" size={16} /> طابق التوقيع مع نسخة العقد المعتمدة قبل القبول</p></div>
                     {role === 'office' ? <button className="button button-primary full-button" onClick={acceptReservation}>اعتماد العقد وتثبيت الحجز <Icon name="arrow" size={16} /></button> : <div className="waiting-callout"><Icon name="clock" size={18} /> أرسلنا العقد إلى المكتب. ستصبح السيارة محجوزة بعد مراجعته.</div>}
@@ -597,7 +591,7 @@ function RentalDemo() {
 
                 {booking.stage === 'reserved' && (
                   <div className="panel">
-                    <div className="panel-heading"><div><span className="eyebrow">الخطوة ٣ من ٦</span><h2>موعد التسليم: {booking.startDate} · {booking.deliveryTime}</h2></div><span className="panel-icon"><Icon name="calendar" /></span></div>
+                    <div className="panel-heading"><div><span className="eyebrow">الخطوة 3 من 6</span><h2>موعد التسليم: {booking.startDate} · {booking.deliveryTime}</h2></div><span className="panel-icon"><Icon name="calendar" /></span></div>
                     <div className="handoff-parties"><div className="party-card"><span className="party-avatar office-avatar">ش</span><span><strong>المكتب</strong><small>{booking.owner}</small></span><span className="party-ready"><Icon name="check" size={14} /> الموعد مؤكد</span></div><div className="party-card"><span className="party-avatar customer-avatar">ل</span><span><strong>المستأجر</strong><small>{booking.customer}</small></span><span className="party-ready"><Icon name="check" size={14} /> الموعد مؤكد</span></div></div>
                     <div className="inspection-box"><div className="inspection-top"><Icon name="camera" size={18} /><div><strong>توثيق الحالة قبل تسليم المفاتيح</strong><small>صوّر الخدوش والأضرار وقراءة العداد والوقود مع الطرف الآخر.</small></div></div><div className="inspection-thumbs"><div className="inspection-thumb"><img src={bookingCar?.image} alt={`صورة ${booking.car} قبل التسليم`} /><span>مرجع السيارة · قبل التسليم</span></div>{inspectionPhotos.map((photo) => <div className="inspection-thumb" key={photo.url}><img src={photo.url} alt={`صورة حالة السيارة: ${photo.name}`} /><span>{photo.name}</span></div>)}<label className="inspection-thumb placeholder-thumb"><Icon name="plus" size={22} /><span>إضافة صور حالة</span><input aria-label="إضافة صور الحالة" type="file" accept="image/*" multiple onChange={addInspectionPhotos} /></label></div><label className="check-row"><input type="checkbox" checked={evidenceAccepted} onChange={(event) => setEvidenceAccepted(event.target.checked)} /><span>أؤكد أن صور الحالة والعداد والوقود تعكس وضع السيارة عند التسليم.</span></label></div>
                     {role === 'office' ? <button className="button button-primary full-button" disabled={!evidenceAccepted || inspectionPhotos.length === 0} onClick={confirmHandoff}>اعتماد الصور وتسليم المفاتيح <Icon name="arrow" size={16} /></button> : <div className="waiting-callout"><Icon name="clock" size={18} /> ينتظر هذا الحجز حضور الطرفين واعتماد صور الحالة من المكتب.</div>}
@@ -606,7 +600,7 @@ function RentalDemo() {
 
                 {booking.stage === 'handoff' && (
                   <div className="panel">
-                    <div className="panel-heading"><div><span className="eyebrow">الخطوة ٤ من ٦</span><h2>المفاتيح جاهزة للاستلام</h2></div><span className="panel-icon"><Icon name="check" /></span></div>
+                    <div className="panel-heading"><div><span className="eyebrow">الخطوة 4 من 6</span><h2>المفاتيح جاهزة للاستلام</h2></div><span className="panel-icon"><Icon name="check" /></span></div>
                     <div className="handoff-success"><span><Icon name="car" size={25} /></span><div><strong>اعتمد المكتب صور الحالة وسلّم المفاتيح</strong><small>موقع التسليم: {booking.deliveryLocation} · {booking.startDate} الساعة {booking.deliveryTime}</small></div></div>
                     {role === 'customer' ? <button className="button button-primary full-button" onClick={confirmPickup}>أؤكد استلام السيارة والمفاتيح <Icon name="check" size={16} /></button> : <div className="waiting-callout"><Icon name="clock" size={18} /> على المستأجر تأكيد الاستلام لبدء مدة الإيجار.</div>}
                   </div>
@@ -614,7 +608,7 @@ function RentalDemo() {
 
                 {booking.stage === 'active' && (
                   <div className="panel active-rental-panel">
-                    <div className="panel-heading"><div><span className="eyebrow">الخطوة ٥ من ٦</span><h2>الإيجار جارٍ</h2></div><span className="active-badge"><span /> السيارة معك</span></div>
+                    <div className="panel-heading"><div><span className="eyebrow">الخطوة 5 من 6</span><h2>الإيجار جارٍ</h2></div><span className="active-badge"><span /> السيارة معك</span></div>
                     <div className="active-rental-card"><img src={bookingCar?.image} alt={`صورة ${booking.car}`} /><div><strong>{booking.car}</strong><span>{booking.startDate} · مدة {number(booking.duration)} أيام</span><span><Icon name="pin" size={15} />{booking.deliveryLocation}</span></div></div>
                     <div className="terms-banner"><Icon name="camera" size={18} /><span>عند الإرجاع، صوّر السيارة والوقود والعداد. أي اختلاف يراجعه الطرفان قبل التسوية.</span></div>
                     {role === 'customer' ? <button className="button button-dark full-button" onClick={startReturnReview}>تسجيل الإرجاع ومراجعة الحالة <Icon name="arrow" size={16} /></button> : <div className="waiting-callout"><Icon name="clock" size={18} /> الإيجار جارٍ. سجّلوا صور الإرجاع عند إعادة السيارة.</div>}
@@ -623,7 +617,7 @@ function RentalDemo() {
 
                 {booking.stage === 'dispute' && (
                   <div className="panel">
-                    <div className="panel-heading"><div><span className="eyebrow">الخطوة ٦ من ٦</span><h2>إرجاع موثق، وخلاف قيد المراجعة</h2></div><span className="status-pill status-warn"><span />{disputeStatus === 'resolved' ? 'تم توثيق القرار' : 'مبلغ الضرر مجمّد'}</span></div>
+                    <div className="panel-heading"><div><span className="eyebrow">الخطوة 6 من 6</span><h2>إرجاع موثق، وخلاف قيد المراجعة</h2></div><span className="status-pill status-warn"><span />{disputeStatus === 'resolved' ? 'تم توثيق القرار' : 'مبلغ الضرر مجمّد'}</span></div>
                     <p className="panel-intro">وثّق الطرفان قراءة العداد والوقود وصور السيارة. يستطيع كل طرف الاعتراض والرد قبل اعتماد أي مبلغ مختلف عليه.</p>
                     <div className="return-checks"><div><Icon name="check" size={16} /><span>تم توثيق صور التسليم والإرجاع</span><strong>مكتمل</strong></div><div><Icon name="check" size={16} /><span>رسوم متفق عليها: تأخير + فرق وقود</span><strong>{number(agreedCharges)} وحدة</strong></div><div><Icon name="clock" size={16} /><span>مطالبة ضرر مختلف عليها</span><strong>{number(disputedDamage)} وحدة مجمّدة</strong></div></div>
                     <div className="dispute-actions"><button className="button button-primary" onClick={() => setView('conflict')}><Icon name="message" size={16} /> افتح محادثة النزاع</button><span>القرار النهائي يبقى للأطراف والمراجعة المختصة.</span></div>
@@ -663,7 +657,7 @@ function RentalDemo() {
               <div><span className="eyebrow"><span className="eyebrow-dot" /> مساحة خاصة للطرفين</span><h1>حلّ الخلاف يبدأ <span>بالدليل.</span></h1><p>كل رسالة وصورة مرتبطة بالحجز. لا يُحسم المبلغ المختلف عليه تلقائياً.</p></div>
               <div className="case-id-card"><span>رقم الحالة</span><strong>MK-2048</strong><small>حجز · {booking.car}</small></div>
             </div>
-            <div className="conflict-banner"><span className="banner-symbol"><Icon name="shield" size={20} /></span><p><strong>{disputeStatus === 'resolved' ? 'تم توثيق نتيجة المراجعة' : disputeStatus === 'review_requested' ? 'طلب المراجعة البشرية مسجل' : disputeStatus === 'idle' ? 'لا يوجد نزاع مفتوح لهذا الحجز' : 'المطالبة قيد المراجعة'}</strong><span>{disputeStatus === 'resolved' ? 'احتُسبت الرسوم المتفق عليها منفصلة عن مبلغ الضرر المختلف عليه.' : `الوديعة المتفق عليها ٢٠٠ وحدة. أُعيد ${number(initialRefund)} بعد خصم الرسوم المتفق عليها، وبقي ${number(disputedDamage)} وحدة قيد المراجعة.`}</span></p><span className={`status-pill ${disputeStatus === 'resolved' ? 'status-ok' : 'status-warn'}`}><span />{disputeStatus === 'resolved' ? 'مغلقة' : disputeStatus === 'idle' ? 'غير مفتوحة' : 'مفتوحة'}</span></div>
+            <div className="conflict-banner"><span className="banner-symbol"><Icon name="shield" size={20} /></span><p><strong>{disputeStatus === 'resolved' ? 'تم توثيق نتيجة المراجعة' : disputeStatus === 'review_requested' ? 'طلب المراجعة البشرية مسجل' : disputeStatus === 'idle' ? 'لا يوجد نزاع مفتوح لهذا الحجز' : 'المطالبة قيد المراجعة'}</strong><span>{disputeStatus === 'resolved' ? 'احتُسبت الرسوم المتفق عليها منفصلة عن مبلغ الضرر المختلف عليه.' : `الوديعة المتفق عليها 200 وحدة. أُعيد ${number(initialRefund)} بعد خصم الرسوم المتفق عليها، وبقي ${number(disputedDamage)} وحدة قيد المراجعة.`}</span></p><span className={`status-pill ${disputeStatus === 'resolved' ? 'status-ok' : 'status-warn'}`}><span />{disputeStatus === 'resolved' ? 'مغلقة' : disputeStatus === 'idle' ? 'غير مفتوحة' : 'مفتوحة'}</span></div>
 
             {disputeStatus === 'idle' ? (
               <div className="panel no-dispute">
@@ -681,11 +675,11 @@ function RentalDemo() {
                   <div className="evidence-grid">
                     <article className="evidence-card">
                       <div className="evidence-photo"><img src={bookingCar?.image} alt={`صورة ${booking.car} قبل التسليم`} /><span className="photo-tag"><Icon name="camera" size={13} /> قبل التسليم</span></div>
-                      <div className="evidence-caption"><div><strong>الجانب الأيمن · خدش الباب</strong><span>١٨ نوفمبر · ١٠:١٢ ص · أضافه المستأجر</span></div><span className="evidence-check"><Icon name="check" size={14} /></span></div>
+                      <div className="evidence-caption"><div><strong>الجانب الأيمن · خدش الباب</strong><span>18 نوفمبر · 10:12 ص · أضافه المستأجر</span></div><span className="evidence-check"><Icon name="check" size={14} /></span></div>
                     </article>
                     <article className="evidence-card">
                       <div className="evidence-photo return-photo"><img src={bookingCar?.image} alt={`صورة ${booking.car} عند الإرجاع`} /><span className="photo-tag"><Icon name="camera" size={13} /> عند الإرجاع</span><span className="damage-marker" /></div>
-                      <div className="evidence-caption"><div><strong>الجانب الأيمن · موضع الاعتراض</strong><span>٢٣ نوفمبر · ١:٢٦ م · أضافه المكتب</span></div><span className="evidence-check"><Icon name="check" size={14} /></span></div>
+                      <div className="evidence-caption"><div><strong>الجانب الأيمن · موضع الاعتراض</strong><span>23 نوفمبر · 1:26 م · أضافه المكتب</span></div><span className="evidence-check"><Icon name="check" size={14} /></span></div>
                     </article>
                   </div>
                   <div className="evidence-privacy"><Icon name="shield" size={15} /> النسخ الأصلية مرتبطة بالحجز؛ تعديل الملف لا يمحو سجل الرفع في هذا النموذج.</div>
@@ -727,9 +721,9 @@ function RentalDemo() {
               <aside className="conflict-aside">
                 <section className="panel amount-panel">
                   <div className="panel-heading"><div><span className="eyebrow">حساب الوديعة</span><h2>الأرقام واضحة للطرفين</h2></div><span className="panel-icon"><Icon name="file" /></span></div>
-                  <div className="amount-row"><span>الوديعة الأصلية</span><strong>٢٠٠ <small>وحدة</small></strong></div>
+                  <div className="amount-row"><span>الوديعة الأصلية</span><strong>200 <small>وحدة</small></strong></div>
                   <div className="amount-row agreed"><span><i /> رسوم متفق عليها</span><strong>− {number(agreedCharges)} <small>وحدة</small></strong></div>
-                  <div className="fee-detail"><span>تأخير ٣ ساعات · {number(booking.delayFee)} / ساعة</span><span>{number(lateCharge)} وحدة</span></div>
+                  <div className="fee-detail"><span>تأخير 3 ساعات · {number(booking.delayFee)} / ساعة</span><span>{number(lateCharge)} وحدة</span></div>
                   <div className="fee-detail"><span>فرق الوقود</span><span>{number(fuelDifference)} وحدة</span></div>
                   <div className="amount-row disputed-amount"><span><i /> ضرر مختلف عليه</span><strong>{settlement ? number(settlement.amount) : number(disputedDamage)} <small>وحدة</small></strong></div>
                   <div className="amount-row refund-row"><span>{settlement ? 'إجمالي ما يعاد للمستأجر' : 'أعيد أولاً · والباقي قيد المراجعة'}</span><strong>{settlement ? number(settlement.refund) : number(initialRefund)} <small>وحدة</small></strong></div>
